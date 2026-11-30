@@ -14,14 +14,17 @@ public class Game extends Canvas {
 
 // create an array of 3 balls 
 // call this array balls
-	Ball[] balls = new Ball[3];
+	Shape[] shapes = new Shape[3];
 	
-	//int x = 0;
-
 	Game() {
-		balls[0] = new Ball(45, 50, 40, 40);
-		balls[1] = new Ball(175, 100, 25, 25, 2, 2);
-		balls[2] = new Ball(240, 150, 60, 60);
+		
+		Shape.setWorld(0, 0, 300, 300);
+		
+		
+		shapes[0] = new Shape(0, 0, 20, 20, 2, 2, ShapeType.Oval, Color.blue);
+		shapes[1] = new Shape(50, 50, 20, 20, 1, 3, ShapeType.RoundRectangle, Color.black);
+		shapes[2] = new Shape(150, 125, 20, 20, 3, 1, ShapeType.Rectangle, Color.yellow);
+		
 		
 		JFrame frame = new JFrame();
 		this.setSize(400, 400);
@@ -50,8 +53,8 @@ public class Game extends Canvas {
 	}
 
 	public void draw() {
-		for (Ball b : balls) {
-			b.move();
+		for (Shape shape : shapes) {
+			shape.move();
 		}
 	// call the move() method of each balls
 	// Tip: use an enhanced for loop to pick 
@@ -60,18 +63,29 @@ public class Game extends Canvas {
 	}
 	
 	public void paint(Graphics g) {
-		g.drawRect(0, 0, 300, 300);
+		g.drawRect(Shape.worldX, Shape.worldY, Shape.worldW, Shape.worldH);
 		// draw each ball in balls array
 		// Tip: See these examples of using the Graphics object
 		g.setColor(Color.RED);
-		g.fillRect(0, 0, 300, 300);
-		for (Ball b : balls) {
-			g.drawOval(b.x, b.y, b.w, b.h);
-			g.setColor(Color.blue);
-			g.fillOval(b.x,  b.y, b.w, b.h);
-		}
+		g.fillRect(Shape.worldX, Shape.worldY, Shape.worldW, Shape.worldH);
 		
-		//x++;
+		for(Shape s : shapes) {
+			if (s.getShapeType() == ShapeType.RoundRectangle) {
+				g.drawRoundRect(s.x, s.y, s.w, s.h, 5, 5);
+				g.setColor(s.getColour());
+				g.fillRoundRect(s.x, s.y, s.w, s.h, 5, 5);
+			}
+			else if(s.getShapeType() == ShapeType.Rectangle) {
+				g.drawRect(s.x, s.y, s.w, s.h);
+				g.setColor(s.getColour());
+				g.fillRect(s.x, s.y, s.w, s.h);
+			}
+			else if(s.getShapeType() == ShapeType.Oval) {
+				g.drawOval(s.x, s.y, s.w, s.h);
+				g.setColor(s.getColour());
+				g.fillOval(s.x, s.y, s.w, s.h);
+			}
+		}
 	}
 }
 
