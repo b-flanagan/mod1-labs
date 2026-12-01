@@ -7,9 +7,16 @@ public class Program {
 	public static void main(String[] args) {
 		Vehicle[] vehicles = new Vehicle[3];
 		
+
 		vehicles[0] = new Vehicle(0, 1, "Lewis");
 		vehicles[1] = new Vehicle(0, 2, "Max");
-		vehicles[2] = new Vehicle(0, 3, "Lando");
+		try {
+			vehicles[2] = new Vehicle(0, 3, "Lando");
+		}
+		catch(IllegalArgumentException ex) {
+			System.out.println("Cannot create vehicle");
+		}
+		
 		
 		
 		race(vehicles, 1000);

@@ -10,8 +10,14 @@ public class Vehicle {
 		this.speed = speed;
 		this.lane = lane;
 		this.driverName = driverName;
-		registrationPlate = RegistrationPlateFactory. getNextRegistrationPlate();
-		count++;
+		try {
+			registrationPlate = RegistrationPlateFactory. getNextRegistrationPlate();
+			count++;
+		}
+		catch(IllegalArgumentException ex) {
+			System.out.println("No more registraion plates");
+		}
+
 	}
 	
 	public void accelerate(int amount) {

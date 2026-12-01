@@ -14,16 +14,19 @@ public class Game extends Canvas {
 
 // create an array of 3 balls 
 // call this array balls
-	Shape[] shapes = new Shape[3];
+	
+	ArrayList<Shape> shapes = new ArrayList<>();
 	
 	Game() {
 		
 		Shape.setWorld(0, 0, 300, 300);
 		
 		
-		shapes[0] = new Shape(0, 0, 20, 20, 2, 2, ShapeType.Oval, Color.blue);
-		shapes[1] = new Shape(50, 50, 20, 20, 1, 3, ShapeType.RoundRectangle, Color.black);
-		shapes[2] = new Shape(150, 125, 20, 20, 3, 1, ShapeType.Rectangle, Color.yellow);
+		shapes.add(new Shape(0, 0, 20, 20, 2, 2, ShapeType.Oval, Color.blue));
+		shapes.add(new Shape(50, 50, 20, 20, 1, 3, ShapeType.RoundRectangle, Color.black));
+		shapes.add(new Shape(150, 125, 20, 20, 3, 1, ShapeType.Rectangle, Color.yellow));
+		
+
 		
 		
 		JFrame frame = new JFrame();
