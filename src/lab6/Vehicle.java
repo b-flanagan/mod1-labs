@@ -6,18 +6,12 @@ public class Vehicle {
 	public String driverName;
 	RegistrationPlate  registrationPlate;
 	
-	public Vehicle(int speed, int lane, String driverName) {
+	public Vehicle(int speed, int lane, String driverName) throws IllegalArgumentException {
 		this.speed = speed;
 		this.lane = lane;
 		this.driverName = driverName;
-		try {
-			registrationPlate = RegistrationPlateFactory. getNextRegistrationPlate();
-			count++;
-		}
-		catch(IllegalArgumentException ex) {
-			System.out.println("No more registraion plates");
-		}
-
+		registrationPlate = RegistrationPlateFactory. getNextRegistrationPlate();
+		count++;
 	}
 	
 	public void accelerate(int amount) {

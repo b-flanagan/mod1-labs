@@ -15,17 +15,13 @@ public class RegistrationPlateFactory {
 //			 "LV22 ABC", // Liverpool
 //			 "WX19 XYZ"  // Bristol 
 			};
-	
-	public static RegistrationPlate getNextRegistrationPlate() {
-		index++;
-		if (index >= registrationPlates.length) {
-			throw new IllegalArgumentException();
+		
+	public static RegistrationPlate getNextRegistrationPlate() throws IllegalArgumentException {
+		if (index < registrationPlates.length) {
+			return new RegistrationPlate(registrationPlates[index++]);
 		}
-		else {
-			RegistrationPlate regPlate = new RegistrationPlate(registrationPlates[index]);
-			return regPlate;
-			}
-		}
+		throw new IllegalArgumentException("No more registration plates!");
+	}
 		
 
 

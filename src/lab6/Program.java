@@ -14,10 +14,8 @@ public class Program {
 			vehicles[2] = new Vehicle(0, 3, "Lando");
 		}
 		catch(IllegalArgumentException ex) {
-			System.out.println("Cannot create vehicle");
+			System.out.println(ex.getMessage());
 		}
-		
-		
 		
 		race(vehicles, 1000);
 		
